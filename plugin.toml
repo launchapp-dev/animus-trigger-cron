@@ -1,0 +1,42 @@
+schema = "animus.plugin.v1"
+name = "animus-trigger-cron"
+version = "0.1.0"
+plugin_kind = "trigger_backend"
+description = "Cron and fixed-interval trigger backend for Animus"
+
+[capabilities]
+streaming = true
+progress = false
+cancellation = false
+methods = [
+  "trigger/watch",
+  "trigger/schema",
+  "health/check",
+]
+
+[binary]
+default = "animus-trigger-cron"
+
+[[env]]
+key = "ANIMUS_CRON_EXPRESSION"
+description = "Optional cron expression with seconds field. When unset, interval mode is used."
+required = false
+sensitive = false
+
+[[env]]
+key = "ANIMUS_CRON_INTERVAL_SECONDS"
+description = "Fixed interval in seconds for interval mode. Defaults to 300."
+required = false
+sensitive = false
+
+[[env]]
+key = "ANIMUS_CRON_EVENT_KIND"
+description = "Trigger event kind to emit. Defaults to cron.tick."
+required = false
+sensitive = false
+
+[[env]]
+key = "ANIMUS_CRON_PAYLOAD"
+description = "Optional JSON object merged into each emitted event payload."
+required = false
+sensitive = false
